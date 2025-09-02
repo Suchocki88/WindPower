@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wind Power Engineers - Standards Alignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #059669;
+        }
+        
+        .activity-title {
+            color: #059669;
+            font-size: 2.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #10b981;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+        
+        .selector-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+            border-radius: 12px;
+            border-left: 5px solid #059669;
+        }
+        
+        .selector-label {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .state-selector {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .state-selector:hover {
+            border-color: #059669;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.2);
+        }
+        
+        .state-selector:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+        
+        .standards-display {
+            margin-top: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+            min-height: 200px;
+        }
+        
+        .standards-title {
+            color: #059669;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #059669;
+        }
+        
+        .standard-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #10b981;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #10b981;
+            font-size: 1.05em;
+            margin-bottom: 8px;
+        }
+        
+        .standard-description {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .activity-connection {
+            font-style: italic;
+            color: #059669;
+            background: #ecfdf5;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #10b981;
+            font-style: italic;
+            padding: 40px;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+            border-radius: 8px;
+            border-left: 4px solid #10b981;
+            font-size: 0.95em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="activity-title">Wind Power Engineers</h1>
+            <p class="subtitle">Designing Efficient Renewable Energy Systems</p>
+        </div>
+        
+        <div class="selector-section">
+            <label for="stateSelector" class="selector-label">Select Your State/Region Standards:</label>
+            <select id="stateSelector" class="state-selector">
+                <option value="">Choose your state or region...</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="california">California</option>
+                <option value="texas">Texas (TEKS)</option>
+                <option value="florida">Florida</option>
+                <option value="new_york">New York</option>
+                <option value="pennsylvania">Pennsylvania</option>
+                <option value="illinois">Illinois</option>
+                <option value="ohio">Ohio</option>
+                <option value="georgia">Georgia</option>
+                <option value="north_carolina">North Carolina</option>
+                <option value="michigan">Michigan</option>
+            </select>
+        </div>
+        
+        <div id="standardsDisplay" class="standards-display">
+            <div class="loading">Select a state or region above to view aligned standards</div>
+        </div>
+        
+        <div class="footer-note">
+            <strong>Note:</strong> This activity combines renewable energy engineering with atmospheric science, using iterative design principles to optimize wind energy conversion while exploring friction, efficiency, and sustainable technology applications.
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                standards: [
+                    {
+                        code: "MS-PS3-3",
+                        description: "Apply scientific principles to design, construct, and test a device that either minimizes or maximizes thermal energy transfer.",
+                        connection: "Students apply energy transfer principles to design windmill devices that maximize kinetic energy capture from moving air while minimizing energy losses through friction."
+                    },
+                    {
+                        code: "MS-ETS1-1", 
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define precise criteria for windmill efficiency (lift paperclip successfully) while working within material constraints and systematic optimization protocols."
+                    },
+                    {
+                        code: "MS-ETS1-2",
+                        description: "Evaluate competing design solutions using a systematic process to determine how well they meet the criteria and constraints of the problem.",
+                        connection: "Students systematically evaluate different blade designs, friction reduction methods, and mechanical configurations to determine optimal wind energy conversion."
+                    },
+                    {
+                        code: "MS-ETS1-3",
+                        description: "Analyze data from tests to determine similarities and differences among design solutions to identify the best characteristics.",
+                        connection: "Students analyze performance data across multiple design iterations to identify blade shapes, sizes, and mechanical features that consistently improve efficiency."
+                    },
+                    {
+                        code: "MS-ETS1-4",
+                        description: "Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process such that an optimal design can be achieved.",
+                        connection: "Students develop windmill models and use performance data to iteratively modify their designs for optimal wind energy capture and mechanical efficiency."
+                    },
+                    {
+                        code: "5-ESS2-1",
+                        description: "Develop a model using an example to describe ways the geosphere interacts with other Earth systems.",
+                        connection: "Students model how atmospheric motion (wind) can be harnessed through engineering systems to provide renewable energy for human society."
+                    }
+                ]
+            },
+            california: {
+                title: "California Science Standards",
+                standards: [
+                    {
+                        code: "6.2.a",
+                        description: "Students know the utility of energy sources and the pros and cons of alternative energy sources.",
+                        connection: "Students explore wind as an alternative energy source, discovering both advantages (renewable, clean) and engineering challenges (efficiency, mechanical optimization)."
+                    },
+                    {
+                        code: "6.3.a",
+                        description: "Students know energy can be carried from one place to another by heat flow or by waves, including water, light and sound waves, or by moving objects.",
+                        connection: "Students observe how kinetic energy from moving air (wind) can be transferred to mechanical systems that perform useful work like lifting objects."
+                    },
+                    {
+                        code: "6.1.j",
+                        description: "Students know that when two or more forces act on an object, the result is the cumulative effect of all the forces.",
+                        connection: "Students analyze how multiple forces (wind force, friction, gravity, mechanical resistance) act on their windmill systems and affect overall performance."
+                    },
+                    {
+                        code: "Investigation & Experimentation 6.7.a",
+                        description: "Develop a hypothesis.",
+                        connection: "Students develop hypotheses about which design factors (blade shape, size, number) will most effectively convert wind energy to mechanical work."
+                    },
+                    {
+                        code: "Investigation & Experimentation 6.7.b",
+                        description: "Select and use appropriate tools and technology to perform tests, collect data, and display data.",
+                        connection: "Students select appropriate construction materials and measurement tools to systematically test windmill performance and optimize energy conversion efficiency."
+                    }
+                ]
+            },
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                standards: [
+                    {
+                        code: "6.8.A",
+                        description: "Compare and contrast potential and kinetic energy.",
+                        connection: "Students observe how kinetic energy from moving air transfers to mechanical systems, converting atmospheric motion into useful work through windmill design."
+                    },
+                    {
+                        code: "6.8.B",
+                        description: "Identify and describe the changes in position, direction, and speed of an object when acted upon by unbalanced forces.",
+                        connection: "Students observe how wind forces create unbalanced conditions that cause windmill rotation and lifting motion in their energy conversion systems."
+                    },
+                    {
+                        code: "6.8.C",
+                        description: "Calculate average speed using distance and time measurements.",
+                        connection: "Students calculate windmill rotation speeds and lifting rates under different conditions to quantify energy conversion efficiency and performance optimization."
+                    },
+                    {
+                        code: "6.2.A",
+                        description: "Plan and implement comparative and descriptive investigations by making observations and asking well-defined questions.",
+                        connection: "Students plan systematic windmill design comparisons while making detailed observations about blade performance and mechanical efficiency factors."
+                    },
+                    {
+                        code: "6.2.E",
+                        description: "Analyze data to formulate reasonable explanations, communicate valid conclusions supported by the data, and predict trends.",
+                        connection: "Students analyze performance data to explain optimal windmill design features and predict which configurations will be most efficient."
+                    }
+                ]
+            },
+            florida: {
+                title: "Florida Standards",
+                standards: [
+                    {
+                        code: "SC.6.P.11.1",
+                        description: "Explore the Law of Conservation of Energy by differentiating between potential and kinetic energy.",
+                        connection: "Students explore energy conservation as kinetic energy from wind converts to mechanical energy in windmill systems, with efficiency limited by friction and design factors."
+                    },
+                    {
+                        code: "SC.6.N.1.1",
+                        description: "Define a problem from the sixth grade curriculum, use appropriate reference materials to support scientific understanding, plan and carry out scientific investigation of various types.",
+                        connection: "Students define wind energy conversion problems, research renewable energy principles, and carry out systematic windmill design investigations."
+                    },
+                    {
+                        code: "SC.6.N.1.3",
+                        description: "Explain the difference between an experiment and other types of scientific investigation, and explain the relative benefits and limitations of each.",
+                        connection: "Students conduct controlled engineering experiments (systematic design testing) while understanding benefits and limitations of laboratory vs. real-world applications."
+                    },
+                    {
+                        code: "SC.6.N.3.4",
+                        description: "Identify the role of models in the context of the sixth and seventh grade science benchmarks.",
+                        connection: "Physical windmill models help students understand large-scale renewable energy systems and engineering principles for sustainable technology."
+                    },
+                    {
+                        code: "SC.8.P.8.1",
+                        description: "Explore the scientific theory of atoms (also known as atomic theory) by using models to explain the motion of particles in solids, liquids, and gases.",
+                        connection: "Understanding air particle motion helps explain how moving air creates the kinetic energy that windmills capture and convert to mechanical work."
+                    }
+                ]
+            },
+            new_york: {
+                title: "New York State Learning Standards",
+                standards: [
+                    {
+                        code: "MS-PS3-3",
+                        description: "Apply scientific principles to design, construct, and test a device that either minimizes or maximizes thermal energy transfer.",
+                        connection: "Students apply energy transfer principles to design devices that maximize kinetic energy capture from atmospheric motion while minimizing energy losses."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define precise criteria for renewable energy efficiency while working within material and design constraints for systematic optimization."
+                    },
+                    {
+                        code: "MS-ETS1-2",
+                        description: "Evaluate competing design solutions using a systematic process to determine how well they meet the criteria and constraints of the problem.",
+                        connection: "Students systematically evaluate different windmill designs through controlled testing to determine which approaches best meet energy conversion criteria."
+                    },
+                    {
+                        code: "MS-ETS1-3",
+                        description: "Analyze data from tests to determine similarities and differences among design solutions to identify the best characteristics of each one.",
+                        connection: "Students analyze windmill performance data to identify design characteristics that consistently provide superior energy conversion and mechanical efficiency."
+                    },
+                    {
+                        code: "MS-ETS1-4",
+                        description: "Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process such that an optimal design can be achieved.",
+                        connection: "Students develop windmill models and use performance data to iteratively improve their renewable energy system design and efficiency."
+                    }
+                ]
+            },
+            pennsylvania: {
+                title: "Pennsylvania Academic Standards",
+                standards: [
+                    {
+                        code: "3.2.6.A",
+                        description: "Apply knowledge of models to make predictions, draw inferences or explain technological concepts.",
+                        connection: "Students use windmill models to predict optimal design features and explain technological concepts behind renewable energy systems and efficiency."
+                    },
+                    {
+                        code: "3.2.7.B",
+                        description: "Apply knowledge of scale as a way to relate concepts and ideas to one another.",
+                        connection: "Students understand scale relationships between their laboratory windmills and industrial-scale wind turbines used in renewable energy production."
+                    },
+                    {
+                        code: "3.4.7.A",
+                        description: "Explain biotechnologies that relate to propagating, growing, maintaining, adapting, treating, or converting.",
+                        connection: "Understanding energy conversion engineering connects to technologies that harness natural systems for sustainable energy and environmental applications."
+                    },
+                    {
+                        code: "3.1.7.A",
+                        description: "Explain the parts of a simple experimental design and identify variables.",
+                        connection: "Students design controlled windmill experiments with clear variables (blade design, friction, wind speed) and systematic testing procedures."
+                    },
+                    {
+                        code: "3.1.7.C",
+                        description: "Identify and use the elements of scientific inquiry to solve problems.",
+                        connection: "Complete scientific inquiry process from renewable energy problems through systematic testing to sustainable technology solution development."
+                    }
+                ]
+            },
+            illinois: {
+                title: "Illinois Learning Standards",
+                standards: [
+                    {
+                        code: "MS-PS3-3",
+                        description: "Apply scientific principles to design, construct, and test a device that either minimizes or maximizes thermal energy transfer.",
+                        connection: "Students apply energy transfer principles to design windmill devices that maximize kinetic energy capture while minimizing energy losses through friction optimization."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define criteria and constraints of a design problem to ensure successful solution.",
+                        connection: "Students define specific criteria for wind energy conversion efficiency while working within material and design constraints for renewable energy systems."
+                    },
+                    {
+                        code: "MS-ETS1-2",
+                        description: "Evaluate competing design solutions using systematic process to determine how well they meet criteria.",
+                        connection: "Students systematically evaluate different windmill configurations through controlled testing to determine optimal renewable energy design solutions."
+                    },
+                    {
+                        code: "MS-ETS1-3",
+                        description: "Analyze data from tests to determine similarities and differences among design solutions.",
+                        connection: "Students analyze windmill performance data to identify design characteristics that consistently provide superior energy conversion and efficiency."
+                    },
+                    {
+                        code: "MS-ETS1-4",
+                        description: "Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
+                        connection: "Students develop renewable energy models and use performance data to iteratively improve their wind power system design and optimization."
+                    }
+                ]
+            },
+            ohio: {
+                title: "Ohio Learning Standards",
+                standards: [
+                    {
+                        code: "6.PS.3",
+                        description: "There are two categories of energy: kinetic energy and potential energy.",
+                        connection: "Students observe how kinetic energy from moving air converts to mechanical energy in windmill systems, demonstrating energy category transformations."
+                    },
+                    {
+                        code: "7.PS.2", 
+                        description: "Energy can be transferred from one location to another through electric currents.",
+                        connection: "Students understand how wind energy conversion connects to electrical energy generation, modeling the principles behind renewable energy systems."
+                    },
+                    {
+                        code: "6.PS.4",
+                        description: "Changes of state are explained by a model of matter composed of atoms and/or molecules that are in motion.",
+                        connection: "Understanding air molecule motion helps explain how moving air creates the kinetic energy that windmills capture and convert to useful work."
+                    },
+                    {
+                        code: "6.SIA.1",
+                        description: "Formulate testable questions and hypotheses based on observation or research.",
+                        connection: "Students formulate testable hypotheses about windmill design optimization based on renewable energy observations and engineering research."
+                    },
+                    {
+                        code: "6.SIA.3",
+                        description: "Design a scientific investigation.",
+                        connection: "Students design systematic windmill optimization investigations with appropriate controls, variables, and performance measurement procedures."
+                    }
+                ]
+            },
+            georgia: {
+                title: "Georgia Standards of Excellence",
+                standards: [
+                    {
+                        code: "S6P3.a",
+                        description: "Recognize that energy cannot be created or destroyed, but can be transformed.",
+                        connection: "Students observe energy transformations from kinetic energy in wind to mechanical energy in windmill systems, demonstrating energy conservation principles."
+                    },
+                    {
+                        code: "S6P3.b",
+                        description: "Investigate the properties of thermal energy including conduction, convection, and radiation.",
+                        connection: "Students understand how thermal energy differences create wind patterns that provide the kinetic energy for their renewable energy windmill systems."
+                    },
+                    {
+                        code: "S6P3.c",
+                        description: "Demonstrate the effect of balanced and unbalanced forces on an object (net force = 0).",
+                        connection: "Students observe how wind forces create unbalanced conditions that drive windmill rotation, overcoming friction and gravitational forces."
+                    },
+                    {
+                        code: "S6CS4",
+                        description: "Students will use tools and instruments for observing, measuring, and manipulating scientific equipment and materials.",
+                        connection: "Students use construction tools and measurement instruments for systematic windmill design investigation and renewable energy optimization."
+                    },
+                    {
+                        code: "S6CS6",
+                        description: "Students will question scientific claims and arguments effectively.",
+                        connection: "Students question assumptions about renewable energy efficiency and evaluate design claims through systematic testing and evidence-based analysis."
+                    }
+                ]
+            },
+            north_carolina: {
+                title: "North Carolina Essential Standards",
+                standards: [
+                    {
+                        code: "6.P.1.4",
+                        description: "Predict the effect of a given force or change in mass on the motion of an object.",
+                        connection: "Students predict how wind force changes and windmill mass variations affect rotation speed and lifting performance in their renewable energy systems."
+                    },
+                    {
+                        code: "6.P.3.1",
+                        description: "Illustrate the transfer of heat energy from warmer objects to cooler objects by conduction, convection and radiation and the effects that may result.",
+                        connection: "Students understand how heat energy transfer creates atmospheric convection that generates wind patterns powering their renewable energy windmill systems."
+                    },
+                    {
+                        code: "6.P.3.3",
+                        description: "Explain the suitability of materials for use in technological design based on a response to heat, electrical energy, mechanical energy, and chemical energy.",
+                        connection: "Students evaluate material suitability for windmill construction based on response to mechanical energy (wind forces) and optimization of energy transfer."
+                    },
+                    {
+                        code: "6.E.2.5",
+                        description: "Conclude that the sun is the major source of energy for phenomena on Earth's surface; it powers winds, ocean currents, and the water cycle.",
+                        connection: "Students understand how solar energy creates the wind patterns that power their renewable energy systems, connecting atmospheric science to sustainable technology."
+                    },
+                    {
+                        code: "6.E.2.4",
+                        description: "Conclude that the good health of humans requires monitoring the lithosphere, hydrosphere and atmosphere.",
+                        connection: "Understanding renewable wind energy helps students recognize sustainable technologies that protect atmospheric health and environmental quality."
+                    }
+                ]
+            },
+            michigan: {
+                title: "Michigan Science Standards",
+                standards: [
+                    {
+                        code: "MS-PS3-3",
+                        description: "Apply scientific principles to design, construct, and test a device that either minimizes or maximizes thermal energy transfer.",
+                        connection: "Students apply energy transfer principles to design windmill devices that maximize kinetic energy capture from atmospheric motion for renewable energy applications."
+                    },
+                    {
+                        code: "MS-ETS1-1",
+                        description: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution.",
+                        connection: "Students define precise criteria for renewable energy system efficiency while working within material and design constraints for systematic optimization."
+                    },
+                    {
+                        code: "MS-ETS1-2",
+                        description: "Evaluate competing design solutions using systematic process to determine how well they meet criteria.",
+                        connection: "Students systematically evaluate different windmill designs through controlled testing to determine which approaches best meet renewable energy criteria."
+                    },
+                    {
+                        code: "MS-ETS1-3",
+                        description: "Analyze data from tests to determine similarities and differences among design solutions to identify best characteristics.",
+                        connection: "Students analyze windmill performance data to identify design characteristics that consistently provide superior energy conversion and sustainable technology efficiency."
+                    },
+                    {
+                        code: "MS-ETS1-4",
+                        description: "Develop a model to generate data for iterative testing and modification of a proposed object, tool, or process.",
+                        connection: "Students develop renewable energy models and use performance data to iteratively improve their wind power system design and optimization strategies."
+                    }
+                ]
+            }
+        };
+
+        document.getElementById('stateSelector').addEventListener('change', function() {
+            const selectedState = this.value;
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            if (selectedState === '') {
+                displayDiv.innerHTML = '<div class="loading">Select a state or region above to view aligned standards</div>';
+                return;
+            }
+            
+            const stateData = standardsData[selectedState];
+            if (stateData) {
+                let html = `<div class="standards-title">${stateData.title}</div>`;
+                
+                stateData.standards.forEach(standard => {
+                    html += `
+                        <div class="standard-item">
+                            <div class="standard-code">${standard.code}</div>
+                            <div class="standard-description">${standard.description}</div>
+                            <div class="activity-connection"><strong>Activity Connection:</strong> ${standard.connection}</div>
+                        </div>
+                    `;
+                });
+                
+                displayDiv.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>
